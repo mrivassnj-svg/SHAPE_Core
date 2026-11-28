@@ -40,8 +40,10 @@ class FeedbackMemory:
     4. **Persistence**: Records are appended to a JSONL file so learning
        survives session restarts (important on Pi — no cloud state).
 
-    This is an approximation of a bandit/policy-gradient loop without full
-    RL infrastructure, appropriate for a course-level demonstration.
+    This is a rule-based prompt-conditioning mechanism: a rolling average
+    of user scores selects one of three fixed system-prompt hints. It
+    approximates a contextual bandit policy at the prompt level — no
+    model weights are updated.
     """
 
     WINDOW = 20  # rolling average window size
@@ -108,11 +110,7 @@ class FeedbackMemory:
                 "Double-check edge cases and always lint before executing."
             )
         else:
-            # High average — reinforce what's working
-            return (
-                "[SHAPE Policy Hint] Recent responses scored well. "
-                "Keep following the same careful, step-by-step approach."
-            )
+            return ""  # High scores — no hint needed; don't add noise to prompt
 
     # ------------------------------------------------------------------
     # Diagnostics
