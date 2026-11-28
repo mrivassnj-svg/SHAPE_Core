@@ -18,7 +18,7 @@ SHAPE is an **offline AI coding agent** that runs on any Linux machine (laptop, 
 - **LangChain** (ReAct agent pattern) for reasoning and tool orchestration
 - **Ollama** running **CodeLlama 7B** locally — no internet, no API keys required
 - **Four integrated tools**: code executor, linter, file manager, and doc search
-- A **reinforcement learning feedback loop** that adjusts prompt strategy from user ratings (1–5 stars)
+- A **prompt-conditioning feedback loop** that adjusts agent behaviour from user ratings (1–5 stars)
 
 ---
 

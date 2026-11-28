@@ -77,11 +77,12 @@ class TestFeedbackMemory:
         hint = self.fm.get_policy_hint()
         assert "thorough" in hint.lower() or "poorly" in hint.lower()
 
-    def test_positive_hint_high_scores(self):
+    def test_no_hint_high_scores(self):
+        # High scores → empty string (no prompt noise)
         for _ in range(MIN_RECORDS_FOR_HINT):
             self.fm.record({"score": 5})
         hint = self.fm.get_policy_hint()
-        assert "well" in hint.lower() or "keep" in hint.lower()
+        assert hint == ""
 
     def test_persistence(self):
         self.fm.record({"score": 4, "input": "x", "output": "y"})

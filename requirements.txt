@@ -24,6 +24,9 @@ langchain-ollama>=1.2.0
 # sentence-transformers>=2.6.0
 # faiss-cpu>=1.7.4
 
+# --- Text splitting (doc index builder) ---
+langchain-text-splitters>=0.3.0
+
 # --- Linter tool ---
 pyflakes>=3.0.0
 

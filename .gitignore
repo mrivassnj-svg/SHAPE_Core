@@ -25,3 +25,5 @@ demo/output/frames/
 *.swo
 *.kate-swp
 *~
+# Nested clone artifact — not part of the project
+/SHAPE_Core/
