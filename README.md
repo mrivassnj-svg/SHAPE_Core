@@ -53,7 +53,7 @@ User Input
        ▼
 ┌──────────────────┐
 │  FeedbackMemory  │  ← User rates 1–5 → rolling avg → policy hint
-│  (RL loop)       │    next run() injects hint into prompt
+│  (feedback loop) │    next run() injects hint into prompt
 └──────────────────┘
 ```
 
@@ -65,28 +65,35 @@ User Input
 
 Open any notebook in `notebooks/` directly in Colab. The first cell clones the repo and installs dependencies automatically.
 
-### Option B — Local / Raspberry Pi
+### Option B — Local / Raspberry Pi (fully offline after setup)
 
-**1. Install Ollama**
-```bash
-curl -fsSL https://ollama.com/install.sh | sh
-ollama pull codellama   # ~3.8 GB — downloads once
-ollama serve            # starts on port 11434
-```
+Run `setup.sh` **once** while connected to the internet. After that, the internet can be disconnected permanently — SHAPE runs entirely from local disk.
 
-**2. Clone & install SHAPE**
 ```bash
 git clone https://github.com/mrivassnj-svg/SHAPE_Core.git
 cd SHAPE_Core
-pip install -r requirements.txt
+chmod +x setup.sh && ./setup.sh   # one-time setup — requires internet
 ```
 
-**3. Run SHAPE**
+`setup.sh` pre-downloads everything SHAPE needs:
+
+| Component | Size | Stored at |
+|---|---|---|
+| Python packages | ~200 MB | `.venv/` |
+| Ollama runtime | ~50 MB | system |
+| CodeLlama 7B model | ~3.8 GB | `~/.ollama/models/` |
+| `all-MiniLM-L6-v2` embeddings | ~80 MB | `~/.cache/shape_embeddings/` |
+
+**After `setup.sh` completes, internet is no longer required:**
+
 ```bash
-python main.py
+ollama serve &                     # start local LLM server
+python main.py                     # run SHAPE
 # or with verbose reasoning:
 python main.py --verbose
 ```
+
+> **How offline mode is enforced:** `doc_search.py` sets `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1` at import time, preventing any Hugging Face network call. The embedding model is loaded from `~/.cache/shape_embeddings/`. Ollama only communicates with `localhost:11434`.
 
 ---
 
@@ -117,22 +124,30 @@ SHAPE_Core/
 ├── requirements.txt
 ├── shape/
 │   ├── __init__.py
-│   ├── agent.py             # Core ReAct agent
-│   ├── feedback.py          # RL feedback loop (shim → rewards.py)
-│   ├── rewards.py           # FeedbackMemory — RL policy hints
+│   ├── agent.py             # Core ReAct agent (custom ReAct loop)
+│   ├── parser.py            # parse_llm_output() — ReAct output parser
+│   ├── memory.py            # Sliding-window conversation memory
+│   ├── prompts.py           # REACT_SYSTEM prompt template
+│   ├── rewards.py           # FeedbackMemory — prompt-conditioning feedback loop
+│   ├── feedback.py          # Compatibility shim → rewards.py
 │   ├── safety.py            # Input guard / safety screening
+│   ├── sensors.py           # SensorReading, parse_csv_line() (Pico 2 telemetry)
 │   └── tools/
 │       ├── __init__.py
 │       ├── code_executor.py # Sandboxed Python execution
 │       ├── linter.py        # pyflakes static analysis
 │       ├── file_manager.py  # Workspace file I/O
 │       └── doc_search.py    # Offline FAISS doc search
+├── hardware/
+│   ├── pi5/                 # Pi 5 brain: api_server.py, voice_loop.py, pico_usb.py
+│   ├── zero2w/              # Field terminal: main_zero2w.py, hat_driver.py, serial_bridge.py
+│   └── pico2/               # MicroPython firmware: main.py (LCD status beacon)
 ├── notebooks/               # Four Jupyter notebooks (run in Colab or locally)
-├── tests/                   # 32 unit tests (pytest)
+├── tests/                   # Unit tests (pytest)
 ├── data/
 │   ├── docs/                # Place .md doc files here
 │   ├── doc_index/           # Auto-generated FAISS index
-│   └── feedback.jsonl       # RL feedback history
+│   └── feedback.jsonl       # Feedback history
 └── workspace/               # Agent's sandboxed file workspace
 ```
 

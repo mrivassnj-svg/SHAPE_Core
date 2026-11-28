@@ -10,8 +10,18 @@ Members: Cherluk Sumdin, Olubukola Kukoyi, Taki Eddine Boubekri, Michael Rivas
 from __future__ import annotations
 
 import logging
+import os
 from pathlib import Path
 from typing import Any
+
+# ── Offline guard ──────────────────────────────────────────────────────────────
+# Prevent sentence-transformers / HuggingFace from phoning home at runtime.
+# The model is pre-downloaded by setup.sh into SENTENCE_TRANSFORMERS_HOME.
+# If these env vars are already set (e.g. in a container) we don't override them.
+os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("SENTENCE_TRANSFORMERS_HOME",
+                      str(Path.home() / ".cache" / "shape_embeddings"))
 
 from langchain_core.tools import Tool
 
@@ -66,6 +76,8 @@ class DocSearchTool:
             embeddings = HuggingFaceEmbeddings(
                 model_name="sentence-transformers/all-MiniLM-L6-v2",
                 model_kwargs={"device": "cpu"},
+                # Force load from local cache — never contact HuggingFace Hub
+                cache_folder=os.environ["SENTENCE_TRANSFORMERS_HOME"],
             )
             self._vectorstore = FAISS.load_local(
                 str(self.index_path),
@@ -157,9 +169,17 @@ if __name__ == "__main__":
         print(f"  {len(chunks)} chunks from {len(docs)} documents.")
 
         print("Embedding (CPU — this takes a few minutes on Pi)…")
+        # During --build we need internet (this is the one-time setup step).
+        # Clear offline flags so the model can be downloaded if not cached yet.
+        os.environ.pop("HF_HUB_OFFLINE", None)
+        os.environ.pop("TRANSFORMERS_OFFLINE", None)
         embeddings = HuggingFaceEmbeddings(
             model_name="sentence-transformers/all-MiniLM-L6-v2",
             model_kwargs={"device": "cpu"},
+            cache_folder=os.environ.get(
+                "SENTENCE_TRANSFORMERS_HOME",
+                str(Path.home() / ".cache" / "shape_embeddings"),
+            ),
         )
         vs = FAISS.from_documents(chunks, embeddings)
         vs.save_local(args.index_path)
