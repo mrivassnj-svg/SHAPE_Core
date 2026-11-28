@@ -155,13 +155,19 @@ if __name__ == "__main__":
 
     if args.build:
         from langchain_text_splitters import RecursiveCharacterTextSplitter
-        from langchain_community.document_loaders import DirectoryLoader
+        from langchain_community.document_loaders import TextLoader
         from langchain_huggingface import HuggingFaceEmbeddings
         from langchain_community.vectorstores import FAISS
 
         print("Loading documents…")
-        loader = DirectoryLoader(args.docs_dir, glob="**/*.md")
-        docs = loader.load()
+        doc_files = list(Path(args.docs_dir).rglob("*.md")) + \
+                    list(Path(args.docs_dir).rglob("*.txt"))
+        docs = []
+        for f in doc_files:
+            try:
+                docs.extend(TextLoader(str(f), encoding="utf-8").load())
+            except Exception as e:
+                print(f"  Skipping {f.name}: {e}")
         splitter = RecursiveCharacterTextSplitter(chunk_size=512, chunk_overlap=64)
         chunks = splitter.split_documents(docs)
         print(f"  {len(chunks)} chunks from {len(docs)} documents.")
