@@ -43,7 +43,7 @@ BANNER = r"""
 |____/|_| |_/_/   \_\_|   |_____|
 
 Self-Healing Autonomous Programming Engine
-Running offline on Raspberry Pi — Powered by Ollama + CodeLlama
+Powered by Ollama + CodeLlama — runs fully offline
 Group 3 | ITAI2376-14562
 Type 'help' for commands, 'quit' to exit.
 """
@@ -86,16 +86,14 @@ def load_config(path: str | None) -> dict:
 
 
 def ask_feedback(agent, user_input: str, answer: str) -> None:
-    """Prompt the user for a 1–5 rating and record it."""
-    while True:
+    """Prompt the user for a 1–5 rating and record it. Asked once — no retry loop."""
+    try:
         raw = input("\n[Rate this response 1–5, or press Enter to skip] ").strip()
-        if raw == "":
-            return
-        if raw.isdigit() and 1 <= int(raw) <= 5:
-            agent.collect_feedback(user_input, answer, int(raw))
-            print("[SHAPE] Thanks — feedback recorded.")
-            return
-        print("  Please enter a number between 1 and 5.")
+    except (KeyboardInterrupt, EOFError):
+        return
+    if raw.isdigit() and 1 <= int(raw) <= 5:
+        agent.collect_feedback(user_input, answer, int(raw))
+        print("[SHAPE] Thanks — feedback recorded.")
 
 
 def main() -> None:
