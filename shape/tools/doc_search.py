@@ -75,9 +75,11 @@ class DocSearchTool:
 
             embeddings = HuggingFaceEmbeddings(
                 model_name="sentence-transformers/all-MiniLM-L6-v2",
-                model_kwargs={"device": "cpu"},
-                # Force load from local cache — never contact HuggingFace Hub
-                cache_folder=os.environ["SENTENCE_TRANSFORMERS_HOME"],
+                model_kwargs={
+                    "device": "cpu",
+                    # cache_dir tells sentence-transformers where the model lives
+                    "cache_folder": os.environ["SENTENCE_TRANSFORMERS_HOME"],
+                },
             )
             self._vectorstore = FAISS.load_local(
                 str(self.index_path),

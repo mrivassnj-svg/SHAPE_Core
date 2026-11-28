@@ -17,6 +17,11 @@ from pathlib import Path
 
 # Suppress LangChain deprecation warnings — harmless version-transition noise
 warnings.filterwarnings("ignore", category=DeprecationWarning, module="langchain")
+try:
+    from langchain_core._api.deprecation import LangChainDeprecationWarning
+    warnings.filterwarnings("ignore", category=LangChainDeprecationWarning)
+except ImportError:
+    pass
 
 import yaml
 
