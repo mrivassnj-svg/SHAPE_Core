@@ -70,7 +70,7 @@ class DocSearchTool:
             logger.info("DocSearch: no index found at %s — using keyword fallback.", self.index_path)
             return
         try:
-            from langchain_community.embeddings import HuggingFaceEmbeddings
+            from langchain_huggingface import HuggingFaceEmbeddings
             from langchain_community.vectorstores import FAISS
 
             embeddings = HuggingFaceEmbeddings(
@@ -158,7 +158,7 @@ if __name__ == "__main__":
     if args.build:
         from langchain_text_splitters import RecursiveCharacterTextSplitter
         from langchain_community.document_loaders import DirectoryLoader
-        from langchain_community.embeddings import HuggingFaceEmbeddings
+        from langchain_huggingface import HuggingFaceEmbeddings
         from langchain_community.vectorstores import FAISS
 
         print("Loading documents…")

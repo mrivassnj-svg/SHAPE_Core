@@ -12,7 +12,11 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+import warnings
 from pathlib import Path
+
+# Suppress LangChain deprecation warnings — harmless version-transition noise
+warnings.filterwarnings("ignore", category=DeprecationWarning, module="langchain")
 
 import yaml
 
