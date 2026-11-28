@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# setup.sh — one-shot Raspberry Pi setup for SHAPE
+# setup.sh — one-shot setup for SHAPE (any Linux device)
 #
 # Usage:  chmod +x setup.sh && ./setup.sh
 #
@@ -8,7 +8,7 @@
 
 set -e
 
-echo "=== SHAPE Setup for Raspberry Pi ==="
+echo "=== SHAPE Setup ==="
 
 # 1. System packages
 echo "[1/5] Installing system packages…"

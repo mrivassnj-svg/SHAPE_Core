@@ -7,13 +7,13 @@
 | Michael Rivas | Lead Developer / Architecture |
 | Cherluk Sumdin | RL Feedback Module / Testing |
 | Olubukola Kukoyi | Tools Integration / Documentation |
-| Taki Eddine Boubekri | Safety Module / Raspberry Pi Setup |
+| Taki Eddine Boubekri | Safety Module / Setup & Deployment |
 
 ---
 
 ## What is SHAPE?
 
-SHAPE is an **offline AI coding agent** that runs on any Linux machine (laptop, desktop, or Raspberry Pi). It uses:
+SHAPE is an **offline AI coding agent** that runs on any Linux machine (laptop, desktop, server, or SBC). It uses:
 
 - **LangChain** (ReAct agent pattern) for reasoning and tool orchestration
 - **Ollama** running **CodeLlama 7B** locally — no internet, no API keys required
@@ -65,7 +65,7 @@ User Input
 
 Open any notebook in `notebooks/` directly in Colab. The first cell clones the repo and installs dependencies automatically.
 
-### Option B — Local / Raspberry Pi (fully offline after setup)
+### Option B — Local (fully offline after setup)
 
 Run `setup.sh` **once** while connected to the internet. After that, the internet can be disconnected permanently — SHAPE runs entirely from local disk.
 
@@ -108,7 +108,7 @@ python main.py --verbose
 | `memory_window` | `6` | Conversation turns kept in memory |
 | `max_iterations` | `8` | Max ReAct loop iterations |
 | `executor_timeout` | `10` | Code execution timeout (seconds) |
-| `feedback_path` | `data/feedback.jsonl` | RL feedback history file |
+| `feedback_path` | `data/feedback.jsonl` | Feedback history file |
 | `workspace_dir` | `workspace` | Sandboxed file workspace |
 | `doc_index_path` | `data/doc_index` | FAISS index directory |
 | `docs_dir` | `data/docs` | Source docs for index building |
@@ -131,17 +131,12 @@ SHAPE_Core/
 │   ├── rewards.py           # FeedbackMemory — prompt-conditioning feedback loop
 │   ├── feedback.py          # Compatibility shim → rewards.py
 │   ├── safety.py            # Input guard / safety screening
-│   ├── sensors.py           # SensorReading, parse_csv_line() (Pico 2 telemetry)
 │   └── tools/
 │       ├── __init__.py
 │       ├── code_executor.py # Sandboxed Python execution
 │       ├── linter.py        # pyflakes static analysis
 │       ├── file_manager.py  # Workspace file I/O
 │       └── doc_search.py    # Offline FAISS doc search
-├── hardware/
-│   ├── pi5/                 # Pi 5 brain: api_server.py, voice_loop.py, pico_usb.py
-│   ├── zero2w/              # Field terminal: main_zero2w.py, hat_driver.py, serial_bridge.py
-│   └── pico2/               # MicroPython firmware: main.py (LCD status beacon)
 ├── notebooks/               # Four Jupyter notebooks (run in Colab or locally)
 ├── tests/                   # Unit tests (pytest)
 ├── data/

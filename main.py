@@ -43,7 +43,7 @@ BANNER = r"""
 |____/|_| |_/_/   \_\_|   |_____|
 
 Self-Healing Autonomous Programming Engine
-Powered by Ollama + CodeLlama — runs fully offline
+Powered by Ollama + CodeLlama — runs fully offline on any device
 Group 3 | ITAI2376-14562
 Type 'help' for commands, 'quit' to exit.
 """

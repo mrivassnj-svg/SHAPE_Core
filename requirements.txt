@@ -1,5 +1,5 @@
 # SHAPE — Python dependencies
-# Tested on Python 3.10+ | Google Colab / Raspberry Pi OS (64-bit) / Debian Bookworm
+# Tested on Python 3.10+ | Google Colab / Debian / Ubuntu / Kali Linux
 #
 # Group 3 — ITAI2376-14562
 # Members: Cherluk Sumdin, Olubukola Kukoyi, Taki Eddine Boubekri, Michael Rivas
