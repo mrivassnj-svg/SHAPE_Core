@@ -166,6 +166,12 @@ if __name__ == "__main__":
         chunks = splitter.split_documents(docs)
         print(f"  {len(chunks)} chunks from {len(docs)} documents.")
 
+        if not chunks:
+            print(f"\n[ERROR] No documents found in {args.docs_dir}/")
+            print("Add .md files there first, then re-run --build.")
+            print("Tip: data/docs/ ships with python_reference.md — make sure it exists.")
+            raise SystemExit(1)
+
         print("Embedding (CPU — this takes a few minutes on Pi)…")
         # During --build we need internet (this is the one-time setup step).
         # Clear offline flags so the model can be downloaded if not cached yet.
@@ -174,11 +180,8 @@ if __name__ == "__main__":
         embeddings = HuggingFaceEmbeddings(
             model_name="sentence-transformers/all-MiniLM-L6-v2",
             model_kwargs={"device": "cpu"},
-            cache_folder=os.environ.get(
-                "SENTENCE_TRANSFORMERS_HOME",
-                str(Path.home() / ".cache" / "shape_embeddings"),
-            ),
         )
         vs = FAISS.from_documents(chunks, embeddings)
+        Path(args.index_path).mkdir(parents=True, exist_ok=True)
         vs.save_local(args.index_path)
         print(f"Index saved to {args.index_path}")
