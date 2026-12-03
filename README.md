@@ -170,9 +170,13 @@ Here is the function:
 [Rate this response 1–5, or press Enter to skip] 5
 [SHAPE] Thanks — feedback recorded.
 ```
-
 ---
-
+collect_feedback() records {input, output, score} and get_policy_hint() goes into the system prompt.
+---
+CodeLlama rejects Ollama's native tool-calling, so dispatch is done by parse_llm_output().
+---
+(self-healing): today healing happens only if the model chooses to run code_executor and then chooses to fix what it sees. Nothing enforces it, yet
+---
 ## Deliverables
 
 | File | Description |
