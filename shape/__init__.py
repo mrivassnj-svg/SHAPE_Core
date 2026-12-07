@@ -15,4 +15,3 @@ from shape.agent   import build_agent, SHAPEAgent  # noqa: F401
 from shape.parser  import parse_llm_output          # noqa: F401
 from shape.safety  import InputGuard                # noqa: F401
 from shape.rewards import FeedbackMemory            # noqa: F401
-from shape.sensors import parse_csv_line, SensorReading  # noqa: F401

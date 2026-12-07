@@ -44,7 +44,7 @@ Status: written and counted. They have not been run in the final
 evaluation pass, so treat "passing" as unconfirmed until someone runs
 the suite and records the result here.
 
-Test run result: ______ (fill in before submission)
+Test run result: 32 passed, Dec 6, 2026 (.venv, Python 3.14, pytest)
 
 ## Feedback data — honest status
 
@@ -55,7 +55,6 @@ still to be collected.
 
 ## Known gaps before submission
 
-- Run the full test suite and record the result above.
 - Collect at least five rated runs so the feedback hints activate, or
   leave the honest status note as written.
 
