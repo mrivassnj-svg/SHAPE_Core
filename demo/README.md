@@ -25,10 +25,10 @@ Run each notebook and record your screen (OBS, QuickTime, or Kazam on Pi).
 
 | Notebook | Output filename |
 |---|---|
-| `01_SHAPE_Intro_Overview.ipynb` | `screen_capture_nb1.mp4` |
-| `02_Why_We_Built_SHAPE.ipynb` | `screen_capture_nb2.mp4` |
-| `03_Fieldwork_Use_Case.ipynb` | `screen_capture_nb3.mp4` |
-| `04_Code_Walkthrough_Pitch.ipynb` | `screen_capture_nb4.mp4` |
+| `01_SHAPE_Introduction.ipynb` | `screen_capture_nb1.mp4` |
+| `02_SHAPE_ReAct_Engine.ipynb` | `screen_capture_nb2.mp4` |
+| `03_SHAPE_Tools_Environment.ipynb` | `screen_capture_nb3.mp4` |
+| `04_SHAPE_Evaluation_Demo.ipynb` | `screen_capture_nb4.mp4` |
 
 Place all `.mp4` files in `demo/assets/`.
 

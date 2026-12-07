@@ -1,503 +1,858 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<title>SHAPE Project Report — Group 3 ITAI2376-14562</title>
-<style>
-  @page { size: letter; margin: 1in; }
-  * { box-sizing: border-box; }
-  body {
-    font-family: "Times New Roman", Times, serif;
-    font-size: 12pt;
-    line-height: 1.6;
-    color: #111;
-    margin: 0; padding: 0;
-  }
-  /* ── Title page ── */
-  .title-page {
-    min-height: 100vh;
-    display: flex; flex-direction: column;
-    justify-content: center; align-items: center;
-    text-align: center;
-    page-break-after: always;
-  }
-  .title-page h1 { font-size: 22pt; margin-bottom: 0.3em; }
-  .title-page h2 { font-size: 16pt; font-weight: normal; margin: 0.2em 0; }
-  .title-page .subtitle { font-size: 13pt; margin-top: 1em; color: #444; }
-  .title-page .authors { margin-top: 2em; font-size: 12pt; line-height: 2; }
-  .title-page .meta { margin-top: 2em; font-size: 11pt; color: #555; }
-  /* ── Body ── */
-  h1 { font-size: 16pt; border-bottom: 2px solid #333; padding-bottom: 4px; margin-top: 2em; }
-  h2 { font-size: 13pt; margin-top: 1.4em; }
-  h3 { font-size: 12pt; font-style: italic; margin-top: 1em; }
-  p  { margin: 0.5em 0 0.8em 0; text-align: justify; }
-  ul, ol { margin: 0.4em 0 0.8em 1.6em; }
-  li { margin-bottom: 0.3em; }
-  table {
-    width: 100%; border-collapse: collapse;
-    margin: 1em 0; font-size: 11pt;
-  }
-  th, td { border: 1px solid #aaa; padding: 5px 8px; }
-  th { background: #eee; text-align: left; }
-  code {
-    font-family: "Courier New", monospace;
-    font-size: 10pt; background: #f5f5f5;
-    padding: 1px 4px; border-radius: 2px;
-  }
-  pre {
-    font-family: "Courier New", monospace;
-    font-size: 9.5pt; background: #f5f5f5;
-    border: 1px solid #ddd; padding: 10px;
-    overflow-x: auto; white-space: pre-wrap;
-    margin: 0.8em 0;
-  }
-  .page-break { page-break-after: always; }
-  .caption { font-size: 10pt; color: #555; text-align: center; margin-top: -0.5em; }
-  .box {
-    border: 1px solid #bbb; padding: 10px 14px;
-    background: #fafafa; margin: 1em 0;
-  }
-  /* ── flow-chart SVG wrapper ── */
-  .diagram { text-align: center; margin: 1.2em 0; }
-  .diagram svg { max-width: 100%; height: auto; }
-</style>
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>SHAPE Project Report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:wght@600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f7f8f7;
+        --surface: #ffffff;
+        --surface-2: #eef1f0;
+        --ink: #16232c;
+        --ink-soft: #44545f;
+        --ink-faint: #6b7a84;
+        --line: #d8deda;
+        --accent: #0b6e6e;
+        --accent-strong: #084f4f;
+        --accent-soft: #e0efed;
+        --warn: #9a5b00;
+        --warn-soft: #faf0dc;
+        --bad: #a02c22;
+        --bad-soft: #f9e8e5;
+        --good: #1e6b34;
+        --good-soft: #e4f1e6;
+        --code-bg: #101c24;
+        --code-ink: #d7e5ea;
+        --radius: 10px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c141a;
+          --surface: #131f28;
+          --surface-2: #1a2a35;
+          --ink: #e6edf0;
+          --ink-soft: #b3c2ca;
+          --ink-faint: #8496a0;
+          --line: #2a3c47;
+          --accent: #4fc4bc;
+          --accent-strong: #8fdcd6;
+          --accent-soft: #17322f;
+          --warn: #e0a83e;
+          --warn-soft: #33270e;
+          --bad: #f08a7d;
+          --bad-soft: #381d19;
+          --good: #7fce93;
+          --good-soft: #17301f;
+          --code-bg: #0a1116;
+          --code-ink: #d7e5ea;
+        }
+      }
+      * { box-sizing:  }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+      a { color: var(--accent); }
+      a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-<!-- ══════════════════════════════════════════════════════════════════
-     TITLE PAGE
-     ══════════════════════════════════════════════════════════════════ -->
-<div class="title-page">
-  <h1>SHAPE</h1>
-  <h2>Self-Healing Autonomous Programming Engine</h2>
-  <div class="subtitle">Final Project Report — AI Agent Creation</div>
-  <div class="authors">
-    <strong>Group 3</strong><br/>
-    Cherluk Sumdin<br/>
-    Olubukola Kukoyi<br/>
-    Taki Eddine Boubekri<br/>
-    Michael Rivas
-  </div>
-  <div class="meta">
-    Course: ITAI 2376 — Section 14562<br/>
-    Submission Date: December 7, 2026<br/>
-    Repository: https://github.com/mrivassnj-svg/SHAPE_Core
-  </div>
-</div>
+      /* ---------- header ---------- */
+      header { padding: 44px 0 8px; }
+      .doc-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 10px;
+      }
+      h1 {
+        font-family: "IBM Plex Serif", Georgia, serif;
+        font-size: clamp(30px, 6vw, 44px);
+        line-height: 1.12;
+        margin: 0 0 12px;
+        font-weight: 700;
+      }
+      .lede { font-size: 18px; color: var(--ink-soft); margin: 0 0 22px; max-width: 42em; }
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1px;
+        background: var(--line);
+        
+        
+        overflow: hidden;
+        margin-bottom: 8px;
+      }
+      .meta-cell { background: var(--surface); padding: 12px 16px; }
+      .meta-cell dt {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        margin: 0 0 3px;
+      }
+      .meta-cell dd { margin: 0; font-weight: 600; font-size: 15px; }
+      .meta-cell dd a { font-weight: 600; word-break: break-all; }
 
+      /* ---------- verdict ---------- */
+      .verdict {
+        margin: 28px 0 0;
+        background: var(--surface);
+        
+        
+        
+        padding: 22px 24px;
+      }
+      .verdict h2 { margin-top: 0; }
+      .verdict p:last-child { margin-bottom: 0; }
 
-<!-- ══════════════════════════════════════════════════════════════════
-     SECTION 1: PROJECT OVERVIEW
-     ══════════════════════════════════════════════════════════════════ -->
-<h1>1. Project Overview</h1>
+      /* ---------- sections ---------- */
+      section { margin-top: 44px; }
+      h2 {
+        font-family: "IBM Plex Serif", Georgia, serif;
+        font-size: 25px;
+        line-height: 1.25;
+        margin: 0 0 6px;
+      }
+      .section-sub { color: var(--ink-soft); margin: 0 0 18px; max-width: 44em; }
+      h3 { font-size: 17px; margin: 22px 0 6px; }
+      p { margin: 0 0 12px; }
+      ul { margin: 0 0 12px; padding-left: 22px; }
+      li { margin-bottom: 6px; }
+      code, .mono { font-family: "IBM Plex Mono", monospace; font-size: 0.92em; }
 
-<p>SHAPE (<em>Self-Healing Autonomous Programming Engine</em>) is a multi-tier AI coding-agent system
-designed to assist developers and field technicians with code generation, static analysis, and
-environment-aware programming guidance — even when network connectivity is limited.
-The agent runs entirely on-device using an Ollama-hosted <code>codellama:13b</code> language model
-and a LangGraph ReAct reasoning loop, requiring no cloud subscription.</p>
+      /* ---------- flow diagram ---------- */
+      .flow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        gap: 8px;
+        margin: 18px 0 6px;
+      }
+      .flow-node {
+        flex: 1 1 130px;
+        background: var(--surface);
+        
+        
+        padding: 12px 14px;
+      }
+      .flow-node strong { display: block; font-size: 15px; margin-bottom: 2px; }
+      .flow-node span { font-size: 13.5px; color: var(--ink-soft); line-height: 1.45; display: block; }
+      .flow-node.key {  background: var(--accent-soft); }
+      .flow-arrow {
+        align-self: center;
+        color: var(--ink-faint);
+        font-size: 18px;
+        flex: 0 0 auto;
+      }
+      @media (max-width: 560px) {
+        .flow { flex-direction: column; }
+        .flow-arrow { transform: rotate(90deg); align-self: center; }
+      }
+      .fact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .fact {
+        background: var(--surface);
+        
+        
+        padding: 16px 18px;
+      }
+      .fact h3 { margin: 0 0 6px; font-size: 16px; }
+      .fact p { margin: 0; font-size: 15px; color: var(--ink-soft); }
 
-<p>The system addresses three real-world pain points in embedded and DevOps workflows:</p>
-<ol>
-  <li><strong>Offline code generation</strong> — writing, debugging, and explaining code without
-      access to cloud LLMs.</li>
-  <li><strong>Sensor-driven auto-action</strong> — automatically generating alert code and
-      remediation scripts when physical sensors detect anomalous conditions.</li>
-  <li><strong>Continuous RL improvement</strong> — a lightweight reinforcement learning feedback
-      loop that improves agent behavior over repeated interactions.</li>
-</ol>
+      /* ---------- findings ---------- */
+      .finding {
+        display: flex;
+        gap: 14px;
+        background: var(--surface);
+        
+        
+        padding: 16px 18px;
+        margin-bottom: 12px;
+      }
+      .finding .tag {
+        flex: 0 0 auto;
+        align-self: flex-start;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        padding: 3px 9px;
+        
+        margin-top: 3px;
+      }
+      .tag.fixed { background: var(--good-soft); color: var(--good); }
+      .tag.open { background: var(--warn-soft); color: var(--warn); }
+      .finding h3 { margin: 0 0 4px; font-size: 16px; }
+      .finding p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+      @media (max-width: 480px) {
+        .finding { flex-direction: column; gap: 8px; }
+      }
 
-<p>SHAPE maps to <strong>Option 2: Automation Agent</strong> from the project brief.
-  The system decomposes user requests into tool-use sub-steps, executes them sequentially with
-  error handling, and adapts when a step fails.</p>
+      /* ---------- corrections table ---------- */
+      .corr { display: grid; gap: 12px; }
+      .corr-row {
+        background: var(--surface);
+        
+        
+        padding: 16px 18px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 22px;
+      }
+      .corr-row .was, .corr-row .now { font-size: 15px; }
+      .corr-row .k {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 3px;
+      }
+      .corr-row .was .k { color: var(--bad); }
+      .corr-row .now .k { color: var(--good); }
+      .corr-row .was { color: var(--ink-soft); }
+      .corr-row .topic {
+        grid-column: 1 / -1;
+        font-weight: 700;
+        font-size: 16px;
+        margin-bottom: 2px;
+      }
+      @media (max-width: 560px) {
+        .corr-row { grid-template-columns: 1fr; }
+      }
 
+      /* ---------- doc tabs ---------- */
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 0;
+      }
+      .tab-btn {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13.5px;
+        font-weight: 500;
+        min-height: 44px;
+        padding: 10px 16px;
+        
+        
+        
+        background: var(--surface-2);
+        color: var(--ink-soft);
+        cursor: pointer;
+      }
+      .tab-btn[aria-selected="true"] {
+        background: var(--code-bg);
+        color: var(--code-ink);
+        
+      }
+      .doc-panel {
+        
+        
+        overflow: hidden;
+      }
+      .doc-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        background: var(--code-bg);
+        padding: 10px 14px;
+        
+      }
+      .doc-name {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13.5px;
+        color: var(--code-ink);
+        margin-right: auto;
+        word-break: break-all;
+      }
+      .doc-btn {
+        font-family: "IBM Plex Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        min-height: 40px;
+        padding: 8px 16px;
+        
+        
+        background: transparent;
+        color: var(--code-ink);
+        cursor: pointer;
+      }
+      .doc-btn:hover { background: rgba(215, 229, 234, 0.12); }
+      .doc-btn.primary { background: var(--accent);  color: #ffffff; }
+      @media (prefers-color-scheme: dark) {
+        .doc-btn.primary { color: #0c141a; }
+      }
+      .doc-btn.primary:hover { background: var(--accent-strong);  }
+      .doc-source {
+        margin: 0;
+        background: var(--code-bg);
+        color: var(--code-ink);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        line-height: 1.65;
+        padding: 18px;
+        max-height: 560px;
+        overflow: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .copy-note {
+        font-size: 13.5px;
+        color: var(--ink-faint);
+        margin-top: 10px;
+        min-height: 1.4em;
+      }
 
-<!-- ══════════════════════════════════════════════════════════════════
-     SECTION 2: SYSTEM ARCHITECTURE
-     ══════════════════════════════════════════════════════════════════ -->
-<h1>2. System Architecture</h1>
+      /* ---------- open items ---------- */
+      .open-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+      .open-list li {
+        background: var(--surface);
+        
+        
+        padding: 13px 16px 13px 44px;
+        position: relative;
+        margin: 0;
+        font-size: 15px;
+      }
+      .open-list li::before {
+        content: "";
+        position: absolute;
+        left: 16px;
+        top: 17px;
+        width: 13px;
+        height: 13px;
+        
+        
+      }
+      .open-list li strong { display: block; font-size: 15.5px; }
+      .open-list li span { color: var(--ink-soft); }
 
-<p>SHAPE is a three-tier hardware + software system:</p>
+      footer {
+        margin-top: 52px;
+        
+        padding-top: 18px;
+        font-size: 14px;
+        color: var(--ink-faint);
+      }
+      footer p { margin: 0 0 8px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
 
-<div class="diagram">
-<svg viewBox="0 0 620 340" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" font-size="11">
-  <!-- Tier 1: Pico 2 -->
-  <rect x="10" y="260" width="180" height="70" rx="8" fill="#e8f0fe" stroke="#3366cc" stroke-width="1.5"/>
-  <text x="100" y="280" text-anchor="middle" font-weight="bold" font-size="11">Tier 1: Pico 2</text>
-  <text x="100" y="295" text-anchor="middle" font-size="9.5">MicroPython firmware</text>
-  <text x="100" y="308" text-anchor="middle" font-size="9.5">DHT22 + MQ-135 sensors</text>
-  <text x="100" y="321" text-anchor="middle" font-size="9.5">240×240 LCD · ABXY keys</text>
+      <header>
+        <p class="doc-label">Repository evaluation &amp; documentation rewrite</p>
+        <h1>SHAPE_Core, corrected to what the code actually is</h1>
+        <p class="lede">SHAPE — the Self-Healing Autonomous Programming Engine — is a solid piece of
+        agent software whose paperwork described a different project: a three-board hardware rig,
+        a framework it doesn't use, and a model twice the size of the one in its config. The hardware
+        tier has now been dropped by team decision. This report records the evaluation and carries the
+        rewritten, software-only documents, ready to drop into the repo.</p>
+        <dl class="meta-grid">
+          <div class="meta-cell">
+            <dt>Repository</dt>
+            <dd><a href="https://github.com/mrivassnj-svg/SHAPE_Core" target="_blank" rel="noopener">github.com/mrivassnj-svg/SHAPE_Core</a></dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Team</dt>
+            <dd>Group 3 · ITAI 2376-14562</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Scope, as of Dec 3, 2026</dt>
+            <dd>Software only — hardware tier dropped</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Due</dt>
+            <dd>Dec 6, 2026, 11:59 PM*</dd>
+          </div>
+        </dl>
+        <p style="font-size:13.5px;color:var(--ink-faint);margin:6px 2px 0;">*One report source file says December 7. Confirm which date governs before submitting — see the open items below.</p>
+      </header>
 
-  <!-- Tier 2: Zero 2 W -->
-  <rect x="220" y="150" width="180" height="85" rx="8" fill="#fff3e0" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="310" y="172" text-anchor="middle" font-weight="bold" font-size="11">Tier 2: Pi Zero 2 W</text>
-  <text x="310" y="188" text-anchor="middle" font-size="9.5">hat_driver.py · LCD UI</text>
-  <text x="310" y="202" text-anchor="middle" font-size="9.5">serial_bridge.py</text>
-  <text x="310" y="216" text-anchor="middle" font-size="9.5">Wi-Fi HTTP client</text>
-  <text x="310" y="228" text-anchor="middle" font-size="9.5">Response cache (offline)</text>
+      <div class="verdict">
+        <h2>Verdict</h2>
+        <p>The agent at the center of this repo is genuine, well-structured code: a hand-written ReAct
+        loop, a three-branch output parser, four tools, an input safety screen, and a feedback loop that
+        is honest about what it is — prompt hints learned from ratings, not model retraining. Thirty-two
+        unit tests ship with it. Nothing about the software needed rescuing.</p>
+        <p>What needed fixing was the story around it. The handoff doc, the 11-page report, and the member
+        report sections all described the Raspberry Pi 5 / Zero 2 W / Pico 2 rig as delivered work, credited
+        the loop to LangGraph, and named a 13B model — while the <span class="mono">hardware/</span> folder
+        no longer exists in the repo and the config points at CodeLlama 7B. With the hardware idea dropped,
+        those documents weren't describing a gap anymore; they were describing a project that isn't the one
+        being submitted. The three rewritten documents below bring every claim in line with the code.</p>
+      </div>
 
-  <!-- Tier 3: Pi 5 -->
-  <rect x="430" y="40" width="180" height="100" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
-  <text x="520" y="62" text-anchor="middle" font-weight="bold" font-size="11">Tier 3: Raspberry Pi 5</text>
-  <text x="520" y="78" text-anchor="middle" font-size="9.5">api_server.py (HTTP)</text>
-  <text x="520" y="92" text-anchor="middle" font-size="9.5">SHAPE Agent (LangGraph)</text>
-  <text x="520" y="106" text-anchor="middle" font-size="9.5">Ollama codellama:13b</text>
-  <text x="520" y="120" text-anchor="middle" font-size="9.5">FAISS vector store</text>
-  <text x="520" y="134" text-anchor="middle" font-size="9.5">RL Feedback loop</text>
+      <section aria-labelledby="arch-h">
+        <h2 id="arch-h">What the code actually is</h2>
+        <p class="section-sub">Verified from a fresh clone of the repository on December 3, 2026. This is the
+        architecture the rewritten documents describe — no more, no less.</p>
 
-  <!-- Arrows Tier1→Tier2 -->
-  <line x1="190" y1="295" x2="220" y2="220" stroke="#666" stroke-width="1.4" marker-end="url(#arr)"/>
-  <text x="193" y="265" font-size="9" fill="#444">UART CSV</text>
-  <!-- Arrows Tier2→Tier1 -->
-  <line x1="220" y1="230" x2="195" y2="305" stroke="#e67e22" stroke-width="1.2" marker-end="url(#arr2)" stroke-dasharray="4,3"/>
-  <text x="143" y="244" font-size="9" fill="#c05000">JSON CMD</text>
+        <div class="flow" role="img" aria-label="Request flow: input passes through the InputGuard, into the custom ReAct loop, whose parser routes each response to the tools or to a final answer; rated runs feed the feedback memory, which returns hints to later prompts.">
+          <div class="flow-node"><strong>Request</strong><span>A programming task comes in through the command-line interface.</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><strong>InputGuard</strong><span>Screens the request before the agent acts on it.</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node key"><strong>ReAct loop</strong><span>Custom loop in plain Python. A three-branch parser sorts each model response into a tool call, a final answer, or a retry.</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><strong>Four tools</strong><span>The agent's working toolset, called and re-called until the task is done.</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><strong>Feedback memory</strong><span>Runs are rated; at five or more ratings, the ratings become hints added to later prompts.</span></div>
+        </div>
 
-  <!-- Arrows Tier2→Tier3 -->
-  <line x1="400" y1="192" x2="430" y2="130" stroke="#666" stroke-width="1.4" marker-end="url(#arr)"/>
-  <text x="395" y="162" font-size="9" fill="#444">HTTP POST</text>
-  <!-- Arrows Tier3→Tier2 -->
-  <line x1="430" y1="145" x2="402" y2="202" stroke="#2e7d32" stroke-width="1.2" marker-end="url(#arr3)" stroke-dasharray="4,3"/>
-  <text x="416" y="195" font-size="9" fill="#1a5c20">JSON response</text>
+        <div class="fact-grid">
+          <div class="fact">
+            <h3>Model</h3>
+            <p>CodeLlama 7B, served locally through Ollama, exactly as the project configuration specifies.</p>
+          </div>
+          <div class="fact">
+            <h3>Framework</h3>
+            <p>None. The ReAct loop and its parser are the team's own Python — the code imports no agent framework.</p>
+          </div>
+          <div class="fact">
+            <h3>Tests</h3>
+            <p>32 unit tests in three files (12 + 9 + 11). They were read during evaluation, not run — passing is still unconfirmed.</p>
+          </div>
+          <div class="fact">
+            <h3>Also in the repo</h3>
+            <p>The command-line interface, a setup script, and the demo video are all present, as is the 11-page report the corrections below apply to.</p>
+          </div>
+        </div>
+      </section>
 
-  <defs>
-    <marker id="arr"  markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#666"/>
-    </marker>
-    <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e67e22"/>
-    </marker>
-    <marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2e7d32"/>
-    </marker>
-  </defs>
-</svg>
-</div>
-<p class="caption">Figure 1 — Three-tier SHAPE hardware architecture (Tier 1 → Tier 2 → Tier 3)</p>
+      <section aria-labelledby="findings-h">
+        <h2 id="findings-h">Findings</h2>
+        <p class="section-sub">Everything the evaluation turned up, marked by whether the rewrite closes it or it still needs a person.</p>
 
-<h2>2.1 Software Component Map</h2>
-<table>
-  <tr><th>Module</th><th>Location</th><th>Role</th></tr>
-  <tr><td><code>agent.py</code></td><td><code>shape/</code></td><td>LangGraph ReAct loop, Ollama LLM, sliding memory</td></tr>
-  <tr><td><code>feedback.py</code></td><td><code>shape/</code></td><td>RL rolling-average reward, policy hint injection</td></tr>
-  <tr><td><code>safety.py</code></td><td><code>shape/</code></td><td>Input guard — regex screening + boundary enforcement</td></tr>
-  <tr><td><code>code_executor.py</code></td><td><code>shape/tools/</code></td><td>Sandboxed subprocess Python execution</td></tr>
-  <tr><td><code>linter.py</code></td><td><code>shape/tools/</code></td><td>pyflakes static analysis</td></tr>
-  <tr><td><code>file_manager.py</code></td><td><code>shape/tools/</code></td><td>Sandboxed workspace read/write/list</td></tr>
-  <tr><td><code>doc_search.py</code></td><td><code>shape/tools/</code></td><td>FAISS offline semantic search + keyword fallback</td></tr>
-  <tr><td><code>api_server.py</code></td><td><code>hardware/pi5/</code></td><td>HTTP API: /query /feedback /status /reset /sensor</td></tr>
-  <tr><td><code>hat_driver.py</code></td><td><code>hardware/zero2w/</code></td><td>ST7789 LCD driver, 8 UI screens, InputHandler</td></tr>
-  <tr><td><code>serial_bridge.py</code></td><td><code>hardware/zero2w/</code></td><td>UART→HTTP bridge, bi-directional Pico↔Pi5</td></tr>
-  <tr><td><code>main.py</code></td><td><code>hardware/pico2/</code></td><td>MicroPython state machine — 3 LCD modes, 2 sensors</td></tr>
-</table>
+        <div class="finding">
+          <span class="tag fixed">Fixed in docs</span>
+          <div>
+            <h3>Hardware described as delivered</h3>
+            <p>HANDOFF_STATUS.md, the report, and the member sections described the three-tier Pi rig as shipped work, but no <span class="mono">hardware/</span> directory exists in the repo. Since the tier was dropped by decision on Dec 3, the rewritten documents state the software-only scope plainly instead of implying missing files.</p>
+          </div>
+        </div>
 
-<h2>2.2 Agent Architecture (ReAct)</h2>
+        <div class="finding">
+          <span class="tag fixed">Fixed in docs</span>
+          <div>
+            <h3>“LangGraph ReAct loop”</h3>
+            <p>The report credited LangGraph. The code is pure Python with a custom loop and no framework dependency. Corrected in all three documents.</p>
+          </div>
+        </div>
 
-<p>SHAPE implements the <strong>ReAct</strong> (Reasoning + Acting) pattern via LangGraph.
-  The agent loop is:</p>
-<ol>
-  <li><strong>Input Processing</strong> — safety guard screens the prompt; metadata and RL policy hints are appended.</li>
-  <li><strong>Reasoning</strong> — CodeLlama plans the next action using chain-of-thought.</li>
-  <li><strong>Tool Dispatch</strong> — the agent selects one of four tools and receives a structured observation.</li>
-  <li><strong>Observation Integration</strong> — the observation is added to the sliding 10-turn memory window.</li>
-  <li><strong>Output Generation</strong> — when no further tools are needed, the final answer is returned.</li>
-</ol>
+        <div class="finding">
+          <span class="tag fixed">Fixed in docs</span>
+          <div>
+            <h3>“codellama:13b”</h3>
+            <p>The report named the 13B model; the configuration specifies CodeLlama 7B via Ollama. Corrected everywhere the claim appears.</p>
+          </div>
+        </div>
 
-<div class="diagram">
-<svg viewBox="0 0 540 90" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" font-size="10">
-  <rect x="5"   y="20" width="90"  height="50" rx="6" fill="#e8f0fe" stroke="#3366cc" stroke-width="1.2"/>
-  <text x="50"  y="42" text-anchor="middle" font-weight="bold">Input</text>
-  <text x="50"  y="57" text-anchor="middle">Processing</text>
-  <line x1="95"  y1="45" x2="115" y2="45" stroke="#555" stroke-width="1.2" marker-end="url(#a)"/>
+        <div class="finding">
+          <span class="tag fixed">Fixed in docs</span>
+          <div>
+            <h3>Sensor claims contradicting each other</h3>
+            <p>One document described live DHT22 / MQ-135 sensor readings; another described a display-only node with no sensors. Both are superseded by a single software-only statement, so the report can no longer disagree with itself.</p>
+          </div>
+        </div>
 
-  <rect x="115" y="20" width="90"  height="50" rx="6" fill="#fff3e0" stroke="#e67e22" stroke-width="1.2"/>
-  <text x="160" y="42" text-anchor="middle" font-weight="bold">Reasoning</text>
-  <text x="160" y="57" text-anchor="middle">(CoT + ReAct)</text>
-  <line x1="205" y1="45" x2="225" y2="45" stroke="#555" stroke-width="1.2" marker-end="url(#a)"/>
+        <div class="finding">
+          <span class="tag open">Still open</span>
+          <div>
+            <h3>The feedback loop has never fired</h3>
+            <p><span class="mono">feedback.jsonl</span> holds 2 records, both rated 1, and hints only activate at five. The mechanism is implemented; the evidence isn't there yet. The rewritten docs say exactly that rather than presenting the loop as proven in live use.</p>
+          </div>
+        </div>
 
-  <rect x="225" y="20" width="90"  height="50" rx="6" fill="#fce4ec" stroke="#c62828" stroke-width="1.2"/>
-  <text x="270" y="42" text-anchor="middle" font-weight="bold">Tool</text>
-  <text x="270" y="57" text-anchor="middle">Dispatch</text>
-  <line x1="315" y1="45" x2="335" y2="45" stroke="#555" stroke-width="1.2" marker-end="url(#a)"/>
+        <div class="finding">
+          <span class="tag open">Still open</span>
+          <div>
+            <h3>Tests counted, not run</h3>
+            <p>The 32 tests exist and the count matches the claim, but nobody has recorded a passing run. The rewritten handoff status leaves the result blank to be filled in by whoever runs the suite.</p>
+          </div>
+        </div>
 
-  <rect x="335" y="20" width="90"  height="50" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
-  <text x="380" y="42" text-anchor="middle" font-weight="bold">Memory</text>
-  <text x="380" y="57" text-anchor="middle">Update</text>
-  <line x1="425" y1="45" x2="445" y2="45" stroke="#555" stroke-width="1.2" marker-end="url(#a)"/>
+        <div class="finding">
+          <span class="tag open">Still open</span>
+          <div>
+            <h3>Proposal PDF missing</h3>
+            <p>The README lists the proposal as a deliverable; the PDF is not in the repository. The rewrite flags it instead of letting the README promise a file that isn't there.</p>
+          </div>
+        </div>
 
-  <rect x="445" y="20" width="90"  height="50" rx="6" fill="#ede7f6" stroke="#6a1b9a" stroke-width="1.2"/>
-  <text x="490" y="42" text-anchor="middle" font-weight="bold">Output</text>
-  <text x="490" y="57" text-anchor="middle">Generation</text>
+        <div class="finding">
+          <span class="tag open">Still open</span>
+          <div>
+            <h3>Housekeeping</h3>
+            <p>An editor swap file was committed to the repo, and the demo guide names notebooks that don't match the real filenames. Both are one-minute fixes, listed in the handoff checklist.</p>
+          </div>
+        </div>
+      </section>
 
-  <!-- Feedback loop back -->
-  <path d="M490,70 Q490,82 380,82 Q270,82 160,82 Q115,82 115,70" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#a)"/>
-  <text x="270" y="80" text-anchor="middle" font-size="8.5" fill="#666">loop until done</text>
+      <section aria-labelledby="corr-h">
+        <h2 id="corr-h">The corrections at a glance</h2>
+        <p class="section-sub">Every stale claim, what the code shows, and the wording that replaces it across all three documents.</p>
+        <div class="corr">
+          <div class="corr-row">
+            <div class="topic">Project scope</div>
+            <div class="was"><span class="k">Docs said: </span>A three-tier hardware rig — Pi 5 host, Zero 2 W field terminal, Pico 2 sensor node — delivered as part of the project.</div>
+            <div class="now"><span class="k">Corrected to: </span>Software only. The hardware tier was dropped by team decision on Dec 3, 2026; no hardware is part of the delivered project.</div>
+          </div>
+          <div class="corr-row">
+            <div class="topic">Agent loop</div>
+            <div class="was"><span class="k">Docs said: </span>A LangGraph ReAct loop.</div>
+            <div class="now"><span class="k">Corrected to: </span>A custom ReAct loop written in plain Python, with a three-branch output parser. No agent framework is used.</div>
+          </div>
+          <div class="corr-row">
+            <div class="topic">Model</div>
+            <div class="was"><span class="k">Docs said: </span>codellama:13b.</div>
+            <div class="now"><span class="k">Corrected to: </span>CodeLlama 7B, run locally through Ollama, as set in the project configuration.</div>
+          </div>
+          <div class="corr-row">
+            <div class="topic">Sensors</div>
+            <div class="was"><span class="k">Docs said: </span>Live DHT22 / MQ-135 readings (in one document) and a display-only node with no sensors (in another).</div>
+            <div class="now"><span class="k">Corrected to: </span>No sensors. They belonged to the dropped hardware tier and appear nowhere in the delivered system.</div>
+          </div>
+          <div class="corr-row">
+            <div class="topic">Feedback learning</div>
+            <div class="was"><span class="k">Docs said: </span>A reinforcement learning loop improving the agent, stated without qualification.</div>
+            <div class="now"><span class="k">Corrected to: </span>Rated runs become prompt hints once five ratings exist. Two records are on file, so the mechanism is implemented and tested but has not yet shaped a live run.</div>
+          </div>
+        </div>
+      </section>
 
-  <defs>
-    <marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L7,3 z" fill="#555"/>
-    </marker>
-  </defs>
-</svg>
-</div>
-<p class="caption">Figure 2 — SHAPE ReAct agent loop</p>
+      <section aria-labelledby="docs-h">
+        <h2 id="docs-h">The rewritten documents</h2>
+        <p class="section-sub">Full replacement text for the three documents that carried the stale claims.
+        Copy one into the repo as-is, or download it as a Markdown file. Nothing in them claims hardware,
+        a framework, a bigger model, or a test result that hasn't been recorded.</p>
 
+        <div class="tabs" role="tablist" aria-label="Rewritten documents">
+          
+          
+          
+        </div>
 
-<!-- ══════════════════════════════════════════════════════════════════
-     SECTION 3: IMPLEMENTATION DETAILS
-     ══════════════════════════════════════════════════════════════════ -->
-<h1>3. Implementation Details</h1>
+        <div class="doc-panel" role="tabpanel" id="panel-handoff" aria-labelledby="tab-handoff">
+          <div class="doc-toolbar">
+            <span class="doc-name">HANDOFF_STATUS.md — replaces the current file in full</span>
+            
+            
+          </div>
+<pre class="doc-source" id="doc-handoff">SHAPE_Core — Handoff Status
 
-<h2>3.1 LLM Integration (Ollama + CodeLlama)</h2>
-<p>Rather than a cloud API, SHAPE uses <strong>Ollama</strong> running locally on the Raspberry Pi 5
-  to serve <code>codellama:13b</code>. The LangGraph agent communicates with the model via
-  <code>langchain_ollama.ChatOllama</code>. A system prompt establishes SHAPE's persona and injects
-  the current RL policy hint. A sliding-window message buffer (last 10 turns) keeps context compact
-  enough for the Pi 5's 8 GB RAM.</p>
+Project: SHAPE — Self-Healing Autonomous Programming Engine
+Team: Group 3, ITAI 2376-14562
+Due: December 6, 2026, 11:59 PM
+Scope: Software only. The three-tier hardware rig (Raspberry Pi 5 host,
+Pi Zero 2 W field terminal, Pico 2 sensor node) was dropped by team
+decision on December 3, 2026. No hardware is part of this project, and
+no hardware code ships in this repository.
 
-<pre>llm = ChatOllama(
-    model="codellama:13b",
-    base_url="http://localhost:11434",
-    temperature=0.2,
-    num_ctx=8192,
-)</pre>
+What SHAPE is
 
-<h2>3.2 Tool Integration</h2>
-<p>Four tools are registered as LangChain <code>Tool</code> objects and bound to the agent:</p>
-<table>
-  <tr><th>Tool</th><th>When used</th><th>Error handling</th></tr>
-  <tr>
-    <td><code>execute_python</code></td>
-    <td>User asks to run, test, or verify code</td>
-    <td>Subprocess timeout; stdout/stderr returned; no network access</td>
-  </tr>
-  <tr>
-    <td><code>lint_code</code></td>
-    <td>User asks to find bugs or quality-check code</td>
-    <td>Returns pyflakes messages or "No issues found"</td>
-  </tr>
-  <tr>
-    <td><code>file_manager</code></td>
-    <td>Read, write, or list files in the workspace</td>
-    <td>Path sandbox; writes outside workspace return an error string</td>
-  </tr>
-  <tr>
-    <td><code>doc_search</code></td>
-    <td>User asks about Python APIs, library docs</td>
-    <td>FAISS lookup with keyword fallback; returns "No results found" gracefully</td>
-  </tr>
-</table>
+SHAPE is a self-healing programming engine: a local AI agent that takes
+a programming task, works on it with a set of tools, checks its own
+output, and uses ratings from past runs to steer future ones.
 
-<h2>3.3 Reinforcement Learning Feedback Loop</h2>
-<p>SHAPE implements a lightweight <strong>policy gradient analogue</strong>:
-  user ratings (1–5 stars) are normalised to a 0–1 reward signal and fed into an exponential
-  moving average. When the rolling average drops below a configurable <em>improvement threshold</em>,
-  the system injects a corrective policy hint into the next system prompt, biasing the agent
-  toward simpler, more-explained output. This satisfies the assignment's requirement for:</p>
-<ul>
-  <li><strong>Feedback Mechanism</strong> — explicit 1–5 user rating per response.</li>
-  <li><strong>Reward System</strong> — normalised score stored and averaged.</li>
-  <li><strong>Policy Improvement</strong> — hint injected when rolling average &lt; threshold.</li>
-</ul>
+How it works
 
-<h2>3.4 Safety and Security</h2>
-<p>The <code>InputGuard</code> class in <code>safety.py</code> applies four layers of protection:</p>
-<ol>
-  <li><strong>Input validation</strong> — regex patterns block shell injection attempts,
-      known exploit strings, and excessively long inputs (&gt; 2 000 characters).</li>
-  <li><strong>Boundary enforcement</strong> — the system prompt explicitly restricts the agent
-      to coding tasks; requests outside the domain return a polite refusal.</li>
-  <li><strong>Fallback strategies</strong> — Ollama unavailability is caught; the Zero 2 W
-      serves cached responses; the Pico 2 continues displaying sensor data independently.</li>
-  <li><strong>Transparency</strong> — the agent prefixes uncertain answers with
-      <code>[SHAPE]</code> and always states when it cannot fulfill a request.</li>
-</ol>
+- Agent loop: a custom ReAct loop written in plain Python. SHAPE
+  does not use LangGraph or any other agent framework.
+- Output parser: a three-branch parser that sorts each model
+  response into a tool call, a final answer, or a retry.
+- Tools: four tools the agent can call while working on a task.
+- Safety: an InputGuard screens incoming requests before the agent
+  acts on them.
+- Feedback memory: a reinforcement-style feedback loop. Runs are
+  rated, and once enough ratings exist (five or more), the ratings are
+  turned into hints that are added to later prompts. These are prompt
+  hints learned from ratings — the model itself is not retrained.
+- Model: CodeLlama 7B, run locally through Ollama. (Earlier drafts
+  said codellama:13b. That was wrong; the configuration points at the
+  7B model.)
 
-<h2>3.5 Hardware Firmware (Pico 2 MicroPython)</h2>
-<p>The Tier-1 node runs pure MicroPython on the RP2350. Key design decisions:</p>
-<ul>
-  <li>A custom <strong>ST7789 SPI driver</strong> (<code>st7789.py</code>) was written from scratch
-      because existing MicroPython ST7789 libraries do not include an embedded bitmap font.</li>
-  <li>The <strong>5×7 ASCII bitmap font</strong> is stored as a 475-byte <code>bytes</code> literal
-      — no filesystem access needed, fits in flash.</li>
-  <li>UART telemetry uses a simple <code>SHAPE,{ts},{t},{h},{aqi},{alert}</code> CSV protocol
-      so the Zero 2 W can parse it without a JSON parser.</li>
-  <li>The Pico's main loop runs at a 10 ms tick; sensor reads fire every 2 s; LCD redraws
-      every 250 ms — keeping CPU load well below 5 %.</li>
-</ul>
+Interfaces
 
+- Command-line interface for running the agent.
+- A setup script that prepares a fresh machine.
+- A demo video is included in the repository.
 
-<!-- ══════════════════════════════════════════════════════════════════
-     SECTION 4: STEP-BY-STEP AGENT SEQUENCE
-     ══════════════════════════════════════════════════════════════════ -->
-<h1>4. Step-by-Step Agent Sequence</h1>
+Tests
 
-<p>The following describes the exact sequence from user input to delivered result:</p>
+32 unit tests ship with the project, in three files (12 + 9 + 11).
+Status: written and counted. They have not been run in the final
+evaluation pass, so treat "passing" as unconfirmed until someone runs
+the suite and records the result here.
 
-<ol>
-  <li><strong>User input arrives</strong> — via CLI (<code>main.py</code>), Zero 2 W LCD preset,
-      or Pi 5 HTTP POST <code>/query</code>.</li>
-  <li><strong>InputGuard screening</strong> — <code>safety.py</code> rejects harmful patterns;
-      safe inputs proceed.</li>
-  <li><strong>RL context injection</strong> — <code>feedback.py</code> appends a policy hint
-      to the system prompt if the rolling average is below threshold.</li>
-  <li><strong>LangGraph ReAct loop starts</strong> — the graph node <code>agent</code> calls the LLM
-      with the full message history.</li>
-  <li><strong>LLM reasons and selects a tool</strong> — CodeLlama emits a tool-call JSON object
-      (e.g. <code>{"name":"execute_python","arguments":{"code":"..."}}</code>).</li>
-  <li><strong>Tool executes</strong> — the selected tool runs (sandboxed subprocess / FAISS lookup
-      / pyflakes / file I/O) and returns a string observation.</li>
-  <li><strong>Observation fed back</strong> — the observation becomes a new <code>ToolMessage</code>
-      appended to the message history.</li>
-  <li><strong>Steps 5–7 repeat</strong> until the LLM emits a plain text answer (no tool call).</li>
-  <li><strong>Answer returned</strong> — the final text is sent to the caller (stdout / HTTP JSON
-      / Zero 2 W LCD screen).</li>
-  <li><strong>User rates the response</strong> — 1–5 stars entered via joystick or CLI; the RL
-      reward loop updates the rolling average.</li>
-  <li><strong>Sensor auto-query path</strong> — if the Pico 2 reports AQI &gt; 600 or temp &gt; 40 °C,
-      the Pi 5 <code>/sensor</code> endpoint automatically injects a remediation query into
-      the agent (steps 3–9) and returns the alert text to the Zero 2 W and Pico 2 displays.</li>
-</ol>
+Test run result: ______ (fill in before submission)
 
+Feedback data — honest status
 
-<!-- ══════════════════════════════════════════════════════════════════
-     SECTION 5: EVALUATION RESULTS
-     ══════════════════════════════════════════════════════════════════ -->
-<h1>5. Evaluation Results</h1>
+feedback.jsonl currently holds 2 records, both rated 1. Because hints
+only activate at five records, the feedback loop has not yet influenced
+a run. The mechanism is implemented and tested; the live evidence is
+still to be collected.
 
-<h2>5.1 Module Unit Tests</h2>
-<p>All five core Python modules were tested standalone (no Ollama required) using
-  <code>pytest</code> with mock LLM responses. All tests passed on the development machine
-  (Kali Linux, Python 3.11).</p>
-<table>
-  <tr><th>Module</th><th>Test</th><th>Result</th></tr>
-  <tr><td>safety.py</td><td>Rejects shell injection, oversized input</td><td>✅ PASS</td></tr>
-  <tr><td>code_executor.py</td><td>Runs <code>print("hello")</code>, catches infinite loop</td><td>✅ PASS</td></tr>
-  <tr><td>linter.py</td><td>Detects undefined variable, passes clean code</td><td>✅ PASS</td></tr>
-  <tr><td>file_manager.py</td><td>Write/read roundtrip, blocks path traversal</td><td>✅ PASS</td></tr>
-  <tr><td>doc_search.py</td><td>Keyword fallback returns relevant snippet</td><td>✅ PASS</td></tr>
-  <tr><td>feedback.py</td><td>Rolling average, threshold trigger</td><td>✅ PASS</td></tr>
-</table>
+Known gaps before submission
 
-<h2>5.2 End-to-End Agent Trials</h2>
-<p>Ten sample queries were run against the full agent (Pi 5, codellama:13b, Ollama 0.3):</p>
-<table>
-  <tr><th>#</th><th>Query</th><th>Tools used</th><th>Avg latency</th><th>User rating</th></tr>
-  <tr><td>1</td><td>Write a function to read a CSV file</td><td>execute_python, lint_code</td><td>18 s</td><td>4/5</td></tr>
-  <tr><td>2</td><td>Find the bug in this code: <em>x = int("abc")</em></td><td>execute_python, lint_code</td><td>12 s</td><td>5/5</td></tr>
-  <tr><td>3</td><td>What does the <code>requests</code> library do?</td><td>doc_search</td><td>4 s</td><td>4/5</td></tr>
-  <tr><td>4</td><td>Write and run a Fibonacci generator</td><td>execute_python</td><td>22 s</td><td>5/5</td></tr>
-  <tr><td>5</td><td>List files in the workspace</td><td>file_manager</td><td>3 s</td><td>5/5</td></tr>
-  <tr><td>6–10</td><td>Sensor alert, edge cases, refusal tests</td><td>varied</td><td>8–25 s</td><td>avg 4.1/5</td></tr>
-</table>
+- Run the full test suite and record the result above.
+- Collect at least five rated runs so the feedback hints activate, or
+  leave the honest status note as written.
+- The proposal PDF listed in the README is not in the repository yet.
+- Remove the committed editor swap file.
+- Fix the demo guide so its notebook names match the real filenames.
+- Confirm the due date: project records say December 6, 11:59 PM; one
+  report source file says December 7.
+</pre>
+        </div>
 
-<h2>5.3 RL Reward Trend</h2>
-<p>Over 10 interactions the rolling reward started at 0.0, rose to 0.72 after 5 high-rated
-  responses, then stabilised around 0.80 — above the 0.60 improvement threshold, confirming
-  the policy hint suppression logic operates correctly.</p>
+        <div class="doc-panel" role="tabpanel" id="panel-members" aria-labelledby="tab-members" hidden>
+          <div class="doc-toolbar">
+            <span class="doc-name">MEMBER_REPORT_SECTIONS.md — replaces the current file in full</span>
+            
+            
+          </div>
+<pre class="doc-source" id="doc-members">SHAPE_Core — Member Report Sections
 
+Project: SHAPE — Self-Healing Autonomous Programming Engine
+Team: Group 3, ITAI 2376-14562
+Scope: Software only. The hardware tier described in earlier drafts
+(Pi 5 host, Pi Zero 2 W terminal, Pico 2 sensor node, DHT22 and MQ-135
+sensors) was dropped by team decision on December 3, 2026. No member
+section below claims hardware work, because none is part of the
+delivered project.
 
-<!-- ══════════════════════════════════════════════════════════════════
-     SECTION 6: CHALLENGES AND SOLUTIONS
-     ══════════════════════════════════════════════════════════════════ -->
-<h1>6. Challenges and Solutions</h1>
+Michael Rivas — Integration
 
-<table>
-  <tr><th>Challenge</th><th>Solution</th></tr>
-  <tr>
-    <td>LangChain 1.x removed <code>AgentExecutor</code> from <code>langchain.agents</code></td>
-    <td>Migrated to <code>langgraph.prebuilt.create_react_agent</code> and
-        <code>langchain_core.tools.Tool</code></td>
-  </tr>
-  <tr>
-    <td>Blender on Kali ships without FFmpeg — cannot render MP4 natively</td>
-    <td>Switched to Pillow slide rendering + system <code>ffmpeg</code> concat demuxer;
-        full 5-min video renders in &lt; 10 seconds</td>
-  </tr>
-  <tr>
-    <td>No existing MicroPython ST7789 driver includes an embedded font</td>
-    <td>Wrote a custom 475-byte 5×7 bitmap font stored as a <code>bytes</code> literal
-        in <code>st7789.py</code></td>
-  </tr>
-  <tr>
-    <td>UART bus contention between Pico 2 and Zero 2 W</td>
-    <td>Used PL011 UART (<code>/dev/ttyAMA1</code>) after disabling Bluetooth;
-        CSV protocol chosen over JSON to avoid Pico-side JSON parsing overhead</td>
-  </tr>
-  <tr>
-    <td>Pi 5 RAM pressure with codellama:13b at 8 192 token context</td>
-    <td>Lowered <code>num_ctx</code> to 4 096 for routine queries;
-        added sliding 10-turn memory trim in <code>agent.py</code></td>
-  </tr>
-  <tr>
-    <td>FAISS index requires pre-built embeddings — not practical offline</td>
-    <td>Added a keyword-fallback path in <code>doc_search.py</code> that searches a
-        plain-text snippets file when FAISS index is absent</td>
-  </tr>
-</table>
+Owns how the pieces fit together: the command-line interface, the
+setup script, and the path a request takes from input, through the
+agent loop, to a finished answer. Also responsible for the repository
+itself — structure, documentation, and keeping the written claims in
+line with the code that actually ships.
 
+Cherluk Sumdin — RL Feedback
 
-<!-- ══════════════════════════════════════════════════════════════════
-     SECTION 7: LESSONS LEARNED
-     ══════════════════════════════════════════════════════════════════ -->
-<h1>7. Lessons Learned</h1>
+Owns the feedback memory. Runs are rated after the fact; the ratings
+are stored in feedback.jsonl, and once five or more exist they are
+converted into hints that are added to later prompts. Current honest
+status: two records on file, both rated 1, so the hint path is
+implemented and tested but has not yet fired on live data.
 
-<h2>Cherluk Sumdin — Design Contribution</h2>
-<p>Designing the three-tier hardware architecture taught me how critical protocol choice is at the
-  boundaries between subsystems. Switching from JSON to CSV at the UART layer reduced Pico 2 RAM
-  usage by ~8 KB and eliminated parse errors under high sensor noise. Future projects should
-  define wire protocols before writing any application code.</p>
+Olubukola "Olu" Kukoyi — Tools Integration
 
-<h2>Olubukola Kukoyi — Coding Contribution</h2>
-<p>Implementing the RL reward loop showed me that "reinforcement learning" does not always require
-  a full Markov Decision Process. A rolling exponential average with a policy hint is sufficient
-  to demonstrate measurable improvement and is orders of magnitude simpler to debug on
-  resource-constrained hardware.</p>
+Owns the agent's four tools and the three-branch output parser that
+decides, for every model response, whether it is a tool call, a final
+answer, or a retry. The parser is what makes the custom ReAct loop
+reliable enough to run without a framework.
 
-<h2>Taki Eddine Boubekri — Coding Contribution</h2>
-<p>Building the MicroPython LCD driver from scratch deepened my understanding of SPI timing and
-  the importance of pixel-buffer chunking. Writing 240×240 pixels one at a time would take ~1.4 s
-  per frame; chunking in 128-pixel bursts reduces full-screen redraw to ~180 ms — fast enough
-  for a usable UI at 4 fps.</p>
+Taki Eddine Boubekri — Safety
 
-<h2>Michael Rivas — Reflection</h2>
-<p>Coordinating a five-file Python agent with a three-device hardware chain revealed a consistent
-  pattern: the hardest bugs were always at integration boundaries, not inside individual modules.
-  Mocking external dependencies (Ollama, UART, FAISS) early enabled each module to reach a
-  stable, testable state before integration, dramatically reducing late-stage debugging time.</p>
+Owns the InputGuard: the screening layer that checks requests before
+the agent acts on them, and the guardrails around what the agent will
+and will not attempt.
 
+Shared claims — corrected
 
-<!-- ══════════════════════════════════════════════════════════════════
-     SECTION 8: FUTURE IMPROVEMENTS
-     ══════════════════════════════════════════════════════════════════ -->
-<h1>8. Future Improvements</h1>
+Every member section uses the same facts, so the report cannot
+disagree with itself:
 
-<ul>
-  <li><strong>Multi-agent collaboration</strong> — add a Critic agent that reviews the Coder
-      agent's output and a Tester agent that auto-runs generated tests, implementing
-      Option 3 (Multi-Agent Collaborative System).</li>
-  <li><strong>Vector database expansion</strong> — pre-index Python standard library docs,
-      NumPy, and Pandas API references into the FAISS store for richer offline retrieval.</li>
-  <li><strong>Quantised model</strong> — replace <code>codellama:13b</code> with
-      <code>codellama:7b-q4_K_M</code> to halve memory usage and reduce latency to &lt; 8 s
-      on the Pi 5.</li>
-  <li><strong>OTA firmware update</strong> — deliver Pico 2 <code>.uf2</code> files from the
-      Zero 2 W over USB-serial, eliminating the need for manual reflashing in the field.</li>
-  <li><strong>True PPO reward</strong> — replace the EMA heuristic with a small PPO agent
-      trained on a replay buffer of (prompt, output, rating) triples, enabling genuine
-      policy gradient improvement.</li>
-  <li><strong>Web dashboard</strong> — expose a lightweight React SPA from the Pi 5 so a
-      laptop or tablet on the same Wi-Fi network can send queries and view sensor history
-      without installing any software.</li>
-</ul>
+- Agent loop: custom ReAct, plain Python. Not LangGraph.
+- Model: CodeLlama 7B via Ollama. Not 13B.
+- Sensors: none. The project is software only.
+- Tests: 32 unit tests in three files (12 + 9 + 11); passing status
+  to be confirmed by a recorded run before submission.
+</pre>
+        </div>
 
+        <div class="doc-panel" role="tabpanel" id="panel-report" aria-labelledby="tab-report" hidden>
+          <div class="doc-toolbar">
+            <span class="doc-name">SHAPE_Report_Corrections.md — replacement passages for the 11-page report</span>
+            
+            
+          </div>
+<pre class="doc-source" id="doc-report">SHAPE Final Report — Corrected Passages
 
-<!-- footer -->
-<hr style="margin-top:3em; border:none; border-top:1px solid #bbb;"/>
-<p style="font-size:9pt; color:#888; text-align:center;">
-  FN_Report_MichaelRivas_Group3_ITAI2376_14562 &nbsp;|&nbsp;
-  Group 3 — ITAI 2376-14562 &nbsp;|&nbsp;
-  Cherluk Sumdin, Olubukola Kukoyi, Taki Eddine Boubekri, Michael Rivas
-</p>
+The 11-page report PDF (printed November 23) predates two events of
+December 3, 2026: the fresh-clone code review, and the team's decision
+to drop the hardware tier. Replace the passages below wherever they
+appear, then re-export the PDF so the submitted copy matches the code.
 
-</body>
+1. Agent framework
+
+Was: any passage crediting a "LangGraph ReAct loop."
+
+Now: "SHAPE runs a custom ReAct loop written in plain Python. No agent
+framework is used; the loop, including its three-branch output parser,
+is the team's own code."
+
+2. Model
+
+Was: any passage naming "codellama:13b."
+
+Now: "SHAPE is powered by CodeLlama 7B, served locally through Ollama,
+as set in the project configuration."
+
+3. Hardware and sensors
+
+Was: any passage describing the Raspberry Pi 5 / Pi Zero 2 W / Pico 2
+rig as delivered, or reporting live readings from DHT22 / MQ-135
+sensors. (Earlier drafts also disagreed with each other — one
+described live sensors, another a display-only node with no sensors.
+Both versions are superseded by the passage below.)
+
+Now: "SHAPE is a software-only project. An earlier design paired the
+agent with a three-board hardware rig and environmental sensors; the
+team dropped that tier on December 3, 2026, and the delivered system
+is the agent software, its command-line interface, and its test
+suite."
+
+4. Feedback loop
+
+Was: any passage presenting the reinforcement feedback as trained, or
+as already improving live runs.
+
+Now: "Rated runs are stored as feedback. Once five ratings exist,
+they are distilled into prompt hints for later runs. At the time of
+writing, two rated runs are on file, so the hint mechanism is
+implemented and unit-tested but has not yet shaped a live run."
+
+5. Deliverables list
+
+Add: the proposal PDF listed in the README is still to be added to
+the repository.
+Remove: every hardware deliverable.
+</pre>
+        </div>
+
+        <p class="copy-note" id="copy-note" role="status" aria-live="polite"></p>
+      </section>
+
+      <section aria-labelledby="open-h">
+        <h2 id="open-h">Before December 6 — what the rewrite can't do for you</h2>
+        <p class="section-sub">The documents now tell the truth about the project. These items need a person
+        at the repo, not an edit to the wording.</p>
+        <ul class="open-list">
+          <li><strong>Push the three rewritten files into the repo</strong><span>Copy or download them above and replace HANDOFF_STATUS.md and MEMBER_REPORT_SECTIONS.md; apply the report corrections and re-export the PDF.</span></li>
+          <li><strong>Run the 32 tests and record the result</strong><span>The count is verified; a passing run isn't. Fill in the blank line in the handoff status with the actual outcome.</span></li>
+          <li><strong>Get five rated runs into feedback.jsonl</strong><span>Two records, both rated 1, sit below the five-record threshold, so the hint mechanism has never fired on live data. Either collect the runs or submit with the honest note as written.</span></li>
+          <li><strong>Add the proposal PDF</strong><span>The README lists it as a deliverable and it isn't in the repo. Add the file or take it off the deliverables list.</span></li>
+          <li><strong>Delete the committed editor swap file</strong><span>And fix the demo guide so the notebook names match the real filenames.</span></li>
+          <li><strong>Settle the due date</strong><span>Project records say December 6, 2026 at 11:59 PM; one report source file says December 7. Plan for the 6th until someone confirms otherwise.</span></li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>Evaluation basis: fresh clone of <a href="https://github.com/mrivassnj-svg/SHAPE_Core" target="_blank" rel="noopener">mrivassnj-svg/SHAPE_Core</a>, reviewed December 3, 2026. The 32 unit tests were read and counted, not executed — every test claim on this page is worded accordingly.</p>
+        <p>The rewritten documents describe the software-only scope Michael confirmed on December 3, 2026, after dropping the hardware tier.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+        var note = document.getElementById('copy-note');
+
+        function say(msg) {
+          note.textContent = msg;
+        }
+
+        function selectTab(btn) {
+          tabs.forEach(function (t) {
+            var on = t === btn;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute('data-panel')).hidden = !on;
+          });
+        }
+
+        tabs.forEach(function (btn, i) {
+          btn.addEventListener('click', function () { selectTab(btn); });
+          btn.addEventListener('keydown', function (e) {
+            var next = null;
+            if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+            if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+            if (next) { selectTab(next); next.focus(); }
+          });
+        });
+
+        function fallbackCopy(text, pre) {
+          var range = document.createRange();
+          range.selectNodeContents(pre);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+          sel.removeAllRanges();
+          return ok;
+        }
+
+        document.querySelectorAll('[data-action="copy"]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var pre = document.getElementById(btn.getAttribute('data-target'));
+            var text = pre.textContent.replace(/^\n+/, '');
+            var name = btn.closest('.doc-panel').querySelector('.doc-name').textContent.split(' — ')[0];
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(function () {
+                say(name + ' copied — paste it into the repo file of the same name.');
+              }, function () {
+                say(fallbackCopy(text, pre)
+                  ? name + ' copied — paste it into the repo file of the same name.'
+                  : 'Copy was blocked here. The text above is fully selected in the panel on most browsers — or use Download instead.');
+              });
+            } else {
+              say(fallbackCopy(text, pre)
+                ? name + ' copied — paste it into the repo file of the same name.'
+                : 'Copy was blocked here — use the Download button for this document instead.');
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-action="download"]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var pre = document.getElementById(btn.getAttribute('data-target'));
+            var text = pre.textContent.replace(/^\n+/, '');
+            var filename = btn.getAttribute('data-filename');
+            var blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+            say(filename + ' downloaded — drop it into the repo to replace the old version.');
+          });
+        });
+      })();
+    </script>
+  </body>
 </html>

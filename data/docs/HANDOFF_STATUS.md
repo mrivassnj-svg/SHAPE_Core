@@ -58,8 +58,5 @@ still to be collected.
 - Run the full test suite and record the result above.
 - Collect at least five rated runs so the feedback hints activate, or
   leave the honest status note as written.
-- The proposal PDF listed in the README is not in the repository yet.
-- Remove the committed editor swap file.
-- Fix the demo guide so its notebook names match the real filenames.
-- Confirm the due date: project records say December 6, 11:59 PM; one
-  report source file says December 7.
+
+Closed Dec 6, 2026: the committed editor swap file was removed; the demo guide's notebook names now match the real filenames; the README no longer lists a proposal PDF (none exists in the repo); the submission date is December 6, 2026, 11:59 PM, and the corrected report source states it.
