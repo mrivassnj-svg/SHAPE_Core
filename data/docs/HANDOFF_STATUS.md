@@ -58,4 +58,4 @@ still to be collected.
 - Collect at least five rated runs so the feedback hints activate, or
   leave the honest status note as written.
 
-Closed Dec 6, 2026: the committed editor swap file was removed; the demo guide's notebook names now match the real filenames; the README no longer lists a proposal PDF (none exists in the repo); the submission date is December 6, 2026, 11:59 PM, and the corrected report source states it.
+Closed Dec 6, 2026: the committed editor swap file was removed; the demo guide's notebook names now match the real filenames; the proposal PDF is in docs/ (FN_Proposal_MichaelRivas_Group3_ITAI2376_14562.pdf); the submission date is December 6, 2026, 11:59 PM, and the corrected report source states it.

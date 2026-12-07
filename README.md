@@ -183,6 +183,7 @@ CodeLlama rejects Ollama's native tool-calling, so dispatch is done by parse_llm
 |---|---|
 | `FN_Report_MichaelRivas_Group3_ITAI2376_14562.pdf` | Project report |
 | `FN_Demo_MichaelRivas_Group3_ITAI2376_14562.mp4` | Demo video |
+| `FN_Proposal_MichaelRivas_Group3_ITAI2376_14562.pdf` | Project proposal |
 
 ---
 
