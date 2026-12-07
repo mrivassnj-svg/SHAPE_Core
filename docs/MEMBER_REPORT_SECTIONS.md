@@ -9,12 +9,13 @@ design, coding, and reflection.
 ## Michael Rivas — Lead Developer / Architecture
 
 ### Design Contribution
-Michael designed the overall three-tier hardware architecture (Pico 2 → Zero 2 W → Pi 5)
-and the core ReAct agent loop. The key architectural decision was implementing a
-prompt-based ReAct loop in pure Python rather than using LangGraph's `create_react_agent`,
-because CodeLlama does not support Ollama's native tool-calling API (HTTP 400). This
-required writing `shape/parser.py` — a custom `re.search` parser that extracts
-Thought/Action/Final Answer from plain text completions and dispatches to tools manually.
+Michael designed the overall software architecture (CLI → InputGuard → custom ReAct
+loop → four tools → FeedbackMemory) and the core ReAct agent loop. The key
+architectural decision was implementing a prompt-based ReAct loop in pure Python
+rather than using LangGraph's `create_react_agent`, because CodeLlama does not support
+Ollama's native tool-calling API (HTTP 400). This required writing `shape/parser.py` —
+a custom `re.search` parser that extracts Thought/Action/Final Answer from plain text
+completions and dispatches to tools manually.
 
 ### Coding Contribution
 Michael authored:
@@ -22,10 +23,7 @@ Michael authored:
 - `shape/parser.py` — `parse_llm_output()` (all 3 branches, 9 unit tests)
 - `shape/memory.py` — `make_history()`, `trimmed_messages()`
 - `shape/prompts.py` — `REACT_SYSTEM` template
-- `shape/sensors.py` — `SensorReading`, `parse_csv_line()`, `validate_reading()`
 - `main.py` — CLI entry point
-- `hardware/pi5/api_server.py` — 6-endpoint HTTP API server with API key auth,
-  auto-alert `/sensor` routing, and whisper.cpp `/transcribe` voice endpoint
 - `notebooks/04_SHAPE_Evaluation_Demo.ipynb` — single-click full demo cell
 
 ### Reflection
@@ -47,12 +45,12 @@ Cherluk designed the reinforcement learning feedback architecture. The reward me
 uses a 1–5 star rating system that feeds a rolling average window into prompt policy hints.
 She defined the minimum threshold (5 records before hints activate) and the three-tier
 policy response (correction below 2.5, nudge 2.5–3.5, positive above 3.5) that adjusts
-agent behavior between sessions. The design is lightweight enough to run on the Pi without
-any external RL infrastructure — no model retraining, no optimizer, no GPU.
+agent behavior between sessions. The design is lightweight enough to run on any Linux
+machine without any external RL infrastructure — no model retraining, no optimizer, no GPU.
 
 ### Coding Contribution
 Cherluk authored `shape/rewards.py` — the `FeedbackMemory` class:
-- Persists feedback records to a JSONL file so learning survives Pi reboots
+- Persists feedback records to a JSONL file so learning survives session restarts
 - Maintains a 20-turn rolling deque in memory
 - Computes rolling average scores and maps them to policy hint strings
 - Exposes `summary()` used by the CLI status command and Notebook 04
@@ -101,29 +99,21 @@ outside the workspace. One `Path.resolve()` check prevents the whole class of at
 
 ---
 
-## Taki Eddine Boubekri — Safety Module & Hardware
+## Taki Eddine Boubekri — Safety Module
 
 ### Design Contribution
-Taki designed the safety architecture and the full three-tier hardware system. For safety,
-he identified two threat categories — harmful requests (destructive shell commands, malware,
-injection attacks) and out-of-scope requests (medical/legal advice) — and designed the
-`InputGuard` regex pattern library to handle both pre-LLM. For hardware, he designed the
-UART protocol between the Pico 2 and Zero 2 W (CSV telemetry format, JSON command return
-path) and the GPIO wiring for the sensor node (DHT22 on GP2, MQ-135 ADC on GP26).
+Taki designed the safety architecture. He identified two threat categories — harmful
+requests (destructive shell commands, malware, injection attacks) and out-of-scope
+requests (medical/legal advice) — and designed the `InputGuard` regex pattern library
+to handle both pre-LLM.
 
 ### Coding Contribution
 Taki authored:
 - `shape/safety.py` — `InputGuard` with 8 blocked security patterns, 3 out-of-scope
   patterns, 8,000-char length cap, and runtime-extensible `extra_blocked_patterns`
-- `hardware/pico2/main.py` — MicroPython firmware: 100 Hz event loop, 2-second sensor
-  sampling, UART CSV transmit, JSON receive, 3-mode ST7789 display
-- `hardware/pico2/sensors.py` — `SensorHub` class: DHT22 + MQ-135 ADC reads with
-  consecutive-error tracking and health status
-- `hardware/pico2/keys.py` — ABXY key handler with debounce
-- `hardware/pico2/st7789.py` — ST7789 LCD driver for the Waveshare 1.3" HAT
 
 He ran and verified `notebooks/03_SHAPE_Tools_Environment.ipynb`, confirming all tool
-error paths, the safety block tests, and the sensor validation boundary cases.
+error paths, the safety block tests, and the input validation boundary cases.
 
 ### Reflection
 Writing the safety module forced me to think adversarially. The regex pattern library is
@@ -131,6 +121,4 @@ not perfect — a determined user could find edge cases. But for a classroom cod
 it covers the realistic threat surface. The more interesting challenge was out-of-scope
 filtering: deciding where "coding help" ends and "general assistant" begins. We drew a
 clear line — if it's not about writing, debugging, or understanding code, SHAPE refuses
-and explains why. The firmware work was the most satisfying: watching the Pico 2 LCD
-update with live sensor readings and agent reward bars was the moment SHAPE stopped being
-a software project and became a physical system.
+and explains why.
