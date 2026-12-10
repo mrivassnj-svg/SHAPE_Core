@@ -14,6 +14,8 @@ context_window: 4096       # Tokens. Reduce to 2048 on low-memory devices.
 memory_window: 6           # Conversation turns kept in short-term memory
 max_iterations: 8          # Max ReAct loop steps per request
 verbose: false             # Set true to print agent reasoning steps
+llm_timeout: 120           # Seconds to wait for one Ollama reply. Raise on slow CPUs.
+max_unknown_tool_calls: 2  # Stop if the model keeps calling tools that don't exist
 
 # --- Tools ---
 executor_timeout: 10       # Seconds before code execution is killed
