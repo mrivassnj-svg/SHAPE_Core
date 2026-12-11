@@ -46,9 +46,18 @@ class FileManagerTool:
         self.workspace.mkdir(parents=True, exist_ok=True)
 
     def _safe_path(self, rel_path: str) -> Path | None:
-        """Resolve path and reject anything that escapes workspace_dir."""
+        """
+        Resolve path and reject anything that escapes workspace_dir.
+
+        Uses Path.is_relative_to() (Python ≥ 3.9) so the check is not
+        fooled by a workspace directory whose name is a prefix of another
+        directory name (e.g. /tmp/ws vs /tmp/ws_evil), and symlinks are
+        fully resolved before the comparison so symlink escapes are blocked.
+        """
         target = (self.workspace / rel_path).resolve()
-        if not str(target).startswith(str(self.workspace)):
+        try:
+            target.relative_to(self.workspace)
+        except ValueError:
             return None
         return target
 
