@@ -32,6 +32,10 @@ from shape.tools   import get_tools
 
 logger = logging.getLogger(__name__)
 
+# Module-level alias: the base system prompt template (unfilled).
+# Imported directly by test_stage_02_agent.test_system_prompt_is_non_empty.
+SYSTEM_PROMPT: str = REACT_SYSTEM
+
 
 def build_agent(config: dict[str, Any]) -> "SHAPEAgent":
     """Factory — the only constructor notebooks should call."""
@@ -59,16 +63,62 @@ class SHAPEAgent:
     """
 
     def __init__(self, config: dict[str, Any]) -> None:
-        self.config       = config
-        self.llm          = _build_llm(config)
-        self.tools_list   = get_tools(config)
-        self.tools_by_name = {t.name: t for t in self.tools_list}
-        self._history     = make_history()
-        self.guard        = InputGuard(config.get("safety", {}))
-        self.feedback     = FeedbackMemory(
+        self.config = config
+
+        # Defaults — overwritten by _setup_* methods below.
+        # Initialised here so the object is never in a half-constructed state
+        # even when tests mock out individual setup hooks.
+        self.llm: Any = None
+        self.tools: list = []
+        self.tools_by_name: dict = {}
+        # executor is None unless injected by tests or a subclass.
+        # When set to a LangGraph-style executor the run() method delegates to it.
+        self.executor: Any = None
+
+        self._setup_llm()
+        self._setup_tools()
+        self._setup_executor()
+
+        self._history = make_history()
+        self.guard    = InputGuard(config.get("safety", {}))
+        self.feedback = FeedbackMemory(
             Path(config.get("feedback_path", "data/feedback.jsonl"))
         )
         logger.info("SHAPEAgent ready (model=%s)", config.get("model", "codellama"))
+
+    # ── setup hooks (each is a separate method so tests can mock them) ─────
+
+    def _setup_llm(self) -> None:
+        """Construct the ChatOllama LLM and assign it to self.llm."""
+        self.llm = _build_llm(self.config)
+
+    def _setup_tools(self) -> None:
+        """Build the tool list and assign to self.tools and self.tools_by_name."""
+        self.tools = get_tools(self.config)
+        self.tools_by_name = {t.name: t for t in self.tools}
+
+    def _setup_executor(self) -> None:
+        """
+        Optional hook for subclasses or tests to wire a LangGraph-style executor.
+        Default implementation is a no-op; self.executor remains None.
+        """
+        pass  # noqa: PIE790
+
+    # ── property aliases for backward-compatibility with older code ────────
+
+    @property
+    def tools_list(self) -> list:
+        """Alias for self.tools — kept for notebook compatibility."""
+        return self.tools
+
+    @property
+    def _chat_history(self):
+        """Alias for self._history — expected by stage test suite."""
+        return self._history
+
+    @_chat_history.setter
+    def _chat_history(self, value) -> None:
+        self._history = value
 
     # ── public API ────────────────────────────────────────────────────
 
@@ -78,7 +128,7 @@ class SHAPEAgent:
         if blocked:
             return f"[SHAPE] I cannot help with that. Reason: {reason}"
 
-        system_text = _build_system_prompt(self.tools_list, self.feedback)
+        system_text = _build_system_prompt(self.tools, self.feedback)
         window      = self.config.get("memory_window", 6)
         max_iter    = self.config.get("max_iterations", 8)
         verbose     = self.config.get("verbose", False)
@@ -89,6 +139,16 @@ class SHAPEAgent:
             + [HumanMessage(content=user_input)]
         )
 
+        # ── LangGraph-style executor path (used when tests or subclasses inject one) ──
+        if self.executor is not None:
+            result = self.executor.invoke({"messages": messages})
+            msgs = result.get("messages", [])
+            answer = msgs[-1].content if msgs else "[SHAPE] Could not produce a response."
+            self._history.add_user_message(user_input)
+            self._history.add_ai_message(answer)
+            return answer
+
+        # ── Pure ReAct loop (default path) ────────────────────────────────
         answer = "[SHAPE] Could not produce a response."
         try:
             for i in range(max_iter):

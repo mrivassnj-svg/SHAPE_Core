@@ -62,7 +62,7 @@ class CodeExecutorTool:
                 output = output[: self.max_output] + "\n[... output truncated]"
             return output if output.strip() else "[CodeExecutor] No output produced."
         except subprocess.TimeoutExpired:
-            return f"[CodeExecutor] Execution timed out after {self.timeout} s."
+            return f"[CodeExecutor] Execution timeout after {self.timeout} s."
         except Exception as exc:  # noqa: BLE001
             return f"[CodeExecutor] Error: {exc}"
         finally:

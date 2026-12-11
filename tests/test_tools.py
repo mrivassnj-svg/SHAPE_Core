@@ -41,7 +41,7 @@ class TestCodeExecutor:
     def test_timeout(self):
         fast = CodeExecutorTool({"executor_timeout": 1, "executor_max_output": 512})
         out = fast._run("import time; time.sleep(999)")
-        assert "timed out" in out.lower()
+        assert "timeout" in out.lower()
 
     def test_runtime_error_captured(self):
         out = self.ex._run("raise ValueError('test error')")

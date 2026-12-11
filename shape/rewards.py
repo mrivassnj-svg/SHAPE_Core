@@ -110,7 +110,11 @@ class FeedbackMemory:
                 "Double-check edge cases and always lint before executing."
             )
         else:
-            return ""  # High scores — no hint needed; don't add noise to prompt
+            return (
+                "[SHAPE Policy Hint] Recent responses scored well. "
+                "Keep the same approach: clear step-by-step reasoning, "
+                "lint before execute, and explain your answer concisely."
+            )
 
     # ------------------------------------------------------------------
     # Diagnostics
